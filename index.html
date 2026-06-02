@@ -1,0 +1,1784 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Rajkamal Bar & Restaurant – Kurla West, Mumbai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Only keyframes — cannot be done in Tailwind */
+      @keyframes ticker {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      @keyframes floatY {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: -200% center;
+        }
+        100% {
+          background-position: 200% center;
+        }
+      }
+      @keyframes slideZoom {
+        0% {
+          transform: scale(1.12);
+        }
+        100% {
+          transform: scale(1.06);
+        }
+      }
+      @keyframes btnShine {
+        0% {
+          left: -120%;
+        }
+        100% {
+          left: 160%;
+        }
+      }
+
+      .animate-ticker {
+        animation: ticker 28s linear infinite;
+      }
+      .float-anim {
+        animation: floatY 4s ease-in-out infinite;
+      }
+      .gold-shimmer {
+        background: linear-gradient(
+          90deg,
+          #b8922a,
+          #d4af37,
+          #f5d97a,
+          #d4af37,
+          #b8922a
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: shimmer 4s linear infinite;
+      }
+      .hero-slide {
+        position: absolute;
+        inset: -8px;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 1.8s ease-in-out;
+        filter: blur(4px);
+        transform: scale(1.06);
+        animation: slideZoom 9s ease-out forwards;
+      }
+      .hero-slide.active {
+        opacity: 1;
+      }
+      .btn-shine {
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 55%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.38),
+          transparent
+        );
+        transform: skewX(-20deg);
+        pointer-events: none;
+        transition: left 0.55s ease;
+      }
+      a:hover .btn-shine {
+        left: 160%;
+      }
+
+      /* scrollbar */
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050505;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d4af37;
+        border-radius: 10px;
+      }
+
+      /* form focus & error */
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: #d4af37 !important;
+        outline: none;
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#050505] text-white font-['Jost'] overflow-x-hidden">
+    <!-- ══ NAVBAR ══ -->
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 w-full z-50 transition-all duration-500"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="flex items-center justify-between h-16 sm:h-20">
+          <!-- LOGO -->
+          <a
+            href="#home"
+            class="flex items-center gap-2 sm:gap-3 flex-shrink-0"
+          >
+            <div
+              class="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.3)] flex-shrink-0"
+            >
+              <img
+                src="images/restaurantlogo.jpeg"
+                alt="Rajkamal Logo"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="leading-tight">
+              <h1
+                class="text-lg sm:text-2xl font-bold text-[#D4AF37]"
+                style="font-family: &quot;Cormorant Garamond&quot;, serif"
+              >
+                Rajkamal
+              </h1>
+              <p
+                class="text-[8px] sm:text-[10px] tracking-[2px] sm:tracking-[3px] text-gray-400 uppercase"
+              >
+                Bar &amp; Restaurant
+              </p>
+            </div>
+          </a>
+          <!-- DESKTOP LINKS -->
+          <div
+            class="hidden lg:flex items-center gap-7 text-sm font-medium tracking-wide"
+          >
+            <a
+              href="#home"
+              class="hover:text-[#D4AF37] transition-colors duration-300"
+              >Home</a
+            >
+            <a
+              href="#about"
+              class="hover:text-[#D4AF37] transition-colors duration-300"
+              >About</a
+            >
+            <a
+              href="#menu"
+              class="hover:text-[#D4AF37] transition-colors duration-300"
+              >Menu</a
+            >
+            <a
+              href="#services"
+              class="hover:text-[#D4AF37] transition-colors duration-300"
+              >Services</a
+            >
+            <a
+              href="#hours"
+              class="hover:text-[#D4AF37] transition-colors duration-300"
+              >Hours</a
+            >
+            <!-- <a
+              href="#gallery"
+              class="hover:text-[#D4AF37] transition-colors duration-300"
+              >Gallery</a
+            > -->
+            <a
+              href="#contact"
+              class="hover:text-[#D4AF37] transition-colors duration-300"
+              >Contact</a
+            >
+            <a
+              href="#reservation"
+              class="border border-[#D4AF37] px-5 py-2.5 rounded-full hover:bg-[#D4AF37] hover:text-black transition-all duration-300 font-semibold text-sm"
+              >Book Table</a
+            >
+          </div>
+          <!-- MOBILE TOGGLE -->
+          <button
+            id="menuBtn"
+            class="lg:hidden text-[#D4AF37] p-2 flex flex-col gap-1.5"
+            aria-label="Menu"
+          >
+            <span
+              id="bar1"
+              class="block w-6 h-0.5 bg-[#D4AF37] transition-all duration-300"
+            ></span>
+            <span
+              id="bar2"
+              class="block w-6 h-0.5 bg-[#D4AF37] transition-all duration-300"
+            ></span>
+            <span
+              id="bar3"
+              class="block w-4 h-0.5 bg-[#D4AF37] transition-all duration-300 ml-auto"
+            ></span>
+          </button>
+        </div>
+      </div>
+      <!-- MOBILE MENU -->
+      <div
+        id="mobileMenu"
+        class="hidden lg:hidden bg-black/[0.97] backdrop-blur-xl border-t border-[#D4AF37]/20"
+      >
+        <div
+          class="flex flex-col px-6 py-4 text-center text-gray-200 text-base font-medium"
+        >
+          <a
+            href="#home"
+            class="mobile-link py-3.5 border-b border-[#D4AF37]/10 hover:text-[#D4AF37] transition-colors"
+            >Home</a
+          >
+          <a
+            href="#about"
+            class="mobile-link py-3.5 border-b border-[#D4AF37]/10 hover:text-[#D4AF37] transition-colors"
+            >About</a
+          >
+          <a
+            href="#menu"
+            class="mobile-link py-3.5 border-b border-[#D4AF37]/10 hover:text-[#D4AF37] transition-colors"
+            >Menu</a
+          >
+          <a
+            href="#services"
+            class="mobile-link py-3.5 border-b border-[#D4AF37]/10 hover:text-[#D4AF37] transition-colors"
+            >Services</a
+          >
+          <a
+            href="#hours"
+            class="mobile-link py-3.5 border-b border-[#D4AF37]/10 hover:text-[#D4AF37] transition-colors"
+            >Hours</a
+          >
+          <!-- <a
+            href="#gallery"
+            class="mobile-link py-3.5 border-b border-[#D4AF37]/10 hover:text-[#D4AF37] transition-colors"
+            >Gallery</a
+          > -->
+          <a
+            href="#contact"
+            class="mobile-link py-3.5 border-b border-[#D4AF37]/10 hover:text-[#D4AF37] transition-colors"
+            >Contact</a
+          >
+          <a
+            href="#reservation"
+            class="mobile-link mt-4 mb-2 bg-[#D4AF37] text-black rounded-full py-3.5 font-semibold hover:bg-[#e5c34f] transition"
+            >Book Table</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- ══ HERO ══ -->
+    <section
+      id="home"
+      class="relative min-h-screen flex items-end justify-center overflow-hidden"
+    >
+      <!-- BG SLIDESHOW -->
+      <div id="heroSlider" class="absolute inset-0 w-full h-full">
+        <div
+          class="hero-slide active"
+          style="
+            background-image: url(&quot;https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=2069&quot;);
+          "
+        ></div>
+        <div
+          class="hero-slide"
+          style="
+            background-image: url(&quot;https://images.unsplash.com/photo-1544148103-0773bf10d330?q=80&w=2070&quot;);
+          "
+        ></div>
+        <div
+          class="hero-slide"
+          style="
+            background-image: url(&quot;https://images.unsplash.com/photo-1572116469696-31de0f17cc34?q=80&w=2074&quot;);
+          "
+        ></div>
+        <div
+          class="hero-slide"
+          style="
+            background-image: url(&quot;https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&quot;);
+          "
+        ></div>
+      </div>
+
+      <!-- Cinematic overlays -->
+      <div
+        class="absolute inset-0"
+        style="
+          background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.55) 0%,
+            rgba(0, 0, 0, 0.25) 40%,
+            rgba(0, 0, 0, 0.65) 75%,
+            #050505 100%
+          );
+        "
+      ></div>
+      <div
+        class="absolute inset-0"
+        style="
+          background: linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.35) 0%,
+            transparent 50%,
+            rgba(0, 0, 0, 0.35) 100%
+          );
+        "
+      ></div>
+      <!-- Gold glow bottom -->
+      <div
+        class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[70vw] h-48 pointer-events-none"
+        style="
+          background: radial-gradient(
+            ellipse at center bottom,
+            rgba(212, 175, 55, 0.12) 0%,
+            transparent 70%
+          );
+        "
+      ></div>
+
+      <!-- CONTENT -->
+      <div
+        class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 pb-20 sm:pb-28 pt-32 sm:pt-36"
+      >
+        <!-- Badge -->
+        <div
+          class="flex justify-center mb-6"
+          data-aos="fade-down"
+          data-aos-duration="600"
+        >
+          <div
+            class="inline-flex items-center gap-2 border border-[#D4AF37]/40 rounded-full px-4 sm:px-5 py-1.5 backdrop-blur-sm bg-black/20"
+          >
+            <span
+              class="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse flex-shrink-0"
+            ></span>
+            <span
+              class="text-[#D4AF37] text-[10px] sm:text-xs font-semibold uppercase tracking-[3px] sm:tracking-[4px]"
+              >Kurla West, Mumbai</span
+            >
+            <span
+              class="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse flex-shrink-0"
+            ></span>
+          </div>
+        </div>
+
+        <!-- Heading -->
+        <div
+          class="text-center mb-5"
+          data-aos="fade-up"
+          data-aos-delay="100"
+          data-aos-duration="700"
+        >
+          <h1
+            class="font-bold leading-[1.05] tracking-tight"
+            style="
+              font-family: &quot;Cormorant Garamond&quot;, serif;
+              font-size: clamp(2.8rem, 9vw, 6.5rem);
+            "
+          >
+            <span class="gold-shimmer block">Raj Kamal</span>
+            <span
+              class="text-white block mt-1"
+              style="
+                font-size: clamp(1.2rem, 4vw, 2.8rem);
+                letter-spacing: 0.25em;
+                font-weight: 400;
+              "
+              >BAR &amp; RESTAURANT</span
+            >
+          </h1>
+        </div>
+
+        <!-- Divider -->
+        <div
+          class="flex items-center justify-center gap-3 mb-6"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
+          <div class="h-px w-10 sm:w-16 bg-[#D4AF37]/60"></div>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="#D4AF37"
+            opacity="0.8"
+          >
+            <path
+              d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"
+            />
+          </svg>
+          <div class="h-px w-10 sm:w-16 bg-[#D4AF37]/60"></div>
+        </div>
+
+        <!-- Tagline -->
+        <p
+          class="text-center text-gray-300 text-sm sm:text-base lg:text-lg leading-7 max-w-xl mx-auto mb-10 px-2"
+          data-aos="fade-up"
+          data-aos-delay="250"
+        >
+          Authentic North Indian · Chinese · Mughlai cuisine with a lively
+          ambiance, premium bar &amp; unforgettable hospitality.
+        </p>
+
+        <!-- CTA BUTTONS — all Tailwind, same gold family, fully rounded pill -->
+        <div
+          class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
+          data-aos="fade-up"
+          data-aos-delay="350"
+        >
+          <!-- Primary: solid gold -->
+          <a
+            href="#menu"
+            class="relative overflow-hidden inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#D4AF37] text-black border-2 border-[#D4AF37] text-xs font-bold uppercase tracking-[0.12em] whitespace-nowrap shadow-[0_4px_28px_rgba(212,175,55,0.4)] transition-all duration-300 hover:bg-[#f0cc55] hover:border-[#f0cc55] hover:shadow-[0_6px_44px_rgba(212,175,55,0.65)] hover:-translate-y-0.5 hover:scale-[1.03]"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="flex-shrink-0"
+            >
+              <path
+                d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"
+              />
+            </svg>
+            Explore Menu
+            <span class="btn-shine"></span>
+          </a>
+
+          <!-- Secondary: gold outline -->
+          <a
+            href="tel:+919870104772"
+            class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 rounded-full bg-[rgba(212,175,55,0.08)] text-[#D4AF37] border-2 border-[rgba(212,175,55,0.6)] text-xs font-bold uppercase tracking-[0.12em] whitespace-nowrap backdrop-blur-sm transition-all duration-300 hover:bg-[rgba(212,175,55,0.18)] hover:border-[#D4AF37] hover:shadow-[0_6px_32px_rgba(212,175,55,0.3)] hover:-translate-y-0.5 hover:scale-[1.03]"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="flex-shrink-0"
+            >
+              <path
+                d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+              />
+            </svg>
+            Call Now
+          </a>
+
+          <!-- Ghost: gold outline → fills on hover -->
+          <a
+            href="#reservation"
+            class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 rounded-full bg-[rgba(212,175,55,0.08)] text-[#D4AF37] border-2 border-[rgba(212,175,55,0.6)] text-xs font-bold uppercase tracking-[0.12em] whitespace-nowrap backdrop-blur-sm transition-all duration-300 hover:bg-[#D4AF37] hover:text-black hover:border-[#D4AF37] hover:shadow-[0_6px_44px_rgba(212,175,55,0.5)] hover:-translate-y-0.5 hover:scale-[1.03]"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="flex-shrink-0"
+            >
+              <path
+                d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"
+              />
+            </svg>
+            Book Table
+          </a>
+        </div>
+
+        <!-- Info chips -->
+        <div
+          class="flex flex-wrap justify-center gap-2 sm:gap-3"
+          data-aos="fade-up"
+          data-aos-delay="450"
+        >
+          <div
+            class="inline-flex items-center gap-1.5 bg-black/45 border border-[#D4AF37]/25 rounded-full px-3.5 py-1.5 text-[11px] text-gray-300 backdrop-blur-sm tracking-wide"
+          >
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="#D4AF37">
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+              />
+            </svg>
+            <span>Kurla West, Mumbai</span>
+          </div>
+          <div
+            class="inline-flex items-center gap-1.5 bg-black/45 border border-[#D4AF37]/25 rounded-full px-3.5 py-1.5 text-[11px] text-gray-300 backdrop-blur-sm tracking-wide"
+          >
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="#D4AF37">
+              <path
+                d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"
+              />
+            </svg>
+            <span>Open Daily 10AM – 11PM</span>
+          </div>
+          <div
+            class="inline-flex items-center gap-1.5 bg-black/45 border border-[#D4AF37]/25 rounded-full px-3.5 py-1.5 text-[11px] text-gray-300 backdrop-blur-sm tracking-wide"
+          >
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="#D4AF37">
+              <path
+                d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"
+              />
+            </svg>
+            <span>North Indian · Chinese · Mughlai</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══ TICKER STRIP ══ -->
+    <div class="bg-[#D4AF37] py-3 overflow-hidden whitespace-nowrap">
+      <div
+        class="inline-block animate-ticker text-black text-[11px] font-bold uppercase tracking-widest"
+      >
+        <span class="inline-flex gap-10 pr-10">
+          <span>✦ North Indian Cuisine</span><span>✦ Chinese Delicacies</span
+          ><span>✦ Mughlai Specials</span> <span>✦ Premium Bar</span
+          ><span>✦ Family Dining</span><span>✦ Party Events</span
+          ><span>✦ Kurla West, Mumbai</span> <span>✦ North Indian Cuisine</span
+          ><span>✦ Chinese Delicacies</span><span>✦ Mughlai Specials</span>
+          <span>✦ Premium Bar</span><span>✦ Family Dining</span
+          ><span>✦ Party Events</span><span>✦ Kurla West, Mumbai</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- ══ ABOUT ══ -->
+    <section
+      id="about"
+      class="py-20 sm:py-28 px-4 sm:px-6 relative overflow-hidden bg-[#050505]"
+    >
+      <div
+        class="absolute top-1/2 left-0 w-72 h-72 bg-[#D4AF37]/5 rounded-full blur-3xl -translate-y-1/2 pointer-events-none"
+      ></div>
+      <div
+        class="absolute top-1/2 right-0 w-72 h-72 bg-[#D4AF37]/5 rounded-full blur-3xl -translate-y-1/2 pointer-events-none"
+      ></div>
+      <div
+        class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-20 items-center relative z-10"
+      >
+        <!-- Image -->
+        <div class="relative" data-aos="fade-right" data-aos-duration="900">
+          <div
+            class="rounded-[30px] sm:rounded-[40px] overflow-hidden shadow-2xl shadow-black/60"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1974"
+              alt="Restaurant interior"
+              class="w-full object-cover h-[380px] sm:h-[460px]"
+            />
+            <div
+              class="absolute inset-0 rounded-[30px] sm:rounded-[40px] bg-gradient-to-t from-black/30 to-transparent pointer-events-none"
+            ></div>
+          </div>
+          <div
+            class="absolute -bottom-5 -right-3 sm:-bottom-8 sm:-right-8 bg-[#D4AF37] text-black p-5 sm:p-7 rounded-2xl sm:rounded-3xl shadow-2xl float-anim"
+            data-aos="zoom-in"
+            data-aos-delay="400"
+          >
+            <h3
+              class="text-3xl sm:text-4xl font-bold"
+              style="font-family: &quot;Cormorant Garamond&quot;, serif"
+            >
+              15+
+            </h3>
+            <p class="text-xs sm:text-sm font-bold uppercase tracking-wide">
+              Years of Excellence
+            </p>
+          </div>
+          <div
+            class="absolute -top-4 -left-4 w-20 h-20 border-t-2 border-l-2 border-[#D4AF37]/50 rounded-tl-[20px]"
+          ></div>
+        </div>
+        <!-- Text -->
+        <div data-aos="fade-left" data-aos-duration="900">
+          <p
+            class="text-[#D4AF37] uppercase tracking-[5px] mb-3 text-xs sm:text-sm font-medium"
+          >
+            About Us
+          </p>
+          <div class="flex items-center gap-3 mb-5">
+            <span class="text-[#D4AF37] text-xl">✦</span>
+            <div class="h-px bg-[#D4AF37]/50 w-16 sm:w-24"></div>
+          </div>
+          <h2
+            class="text-4xl sm:text-5xl font-bold leading-tight mb-6"
+            style="font-family: &quot;Cormorant Garamond&quot;, serif"
+          >
+            Experience Royal Dining &amp;<br /><span class="text-[#D4AF37]"
+              >Premium Hospitality</span
+            >
+          </h2>
+          <p class="text-gray-400 leading-8 mb-5 text-sm sm:text-base">
+            Raj Kamal Bar And Restaurant is a beloved dining destination in
+            Kurla West, Mumbai — serving delicious North Indian, Chinese &amp;
+            Mughlai cuisine with a lively ambiance, quality service, and a
+            perfect setup for casual dining, family gatherings, and refreshing
+            drinks.
+          </p>
+          <p class="text-gray-400 leading-8 mb-8 text-sm sm:text-base">
+            Whether you're planning an intimate family dinner, a lively party,
+            or a premium nightlife experience — Rajkamal delivers the perfect
+            blend of taste, elegance, and warmth. Located in the heart of Kurla
+            West, near Kurla Railway Station.
+          </p>
+          <div class="grid grid-cols-3 gap-3 sm:gap-5">
+            <div
+              class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-2xl p-4 sm:p-6 text-center"
+              data-aos="zoom-in"
+              data-aos-delay="100"
+            >
+              <h3
+                class="text-[#D4AF37] text-2xl sm:text-4xl font-bold"
+                style="font-family: &quot;Cormorant Garamond&quot;, serif"
+              >
+                10K+
+              </h3>
+              <p class="text-gray-400 text-[10px] sm:text-sm mt-1">
+                Happy Guests
+              </p>
+            </div>
+            <div
+              class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-2xl p-4 sm:p-6 text-center"
+              data-aos="zoom-in"
+              data-aos-delay="200"
+            >
+              <h3
+                class="text-[#D4AF37] text-2xl sm:text-4xl font-bold"
+                style="font-family: &quot;Cormorant Garamond&quot;, serif"
+              >
+                50+
+              </h3>
+              <p class="text-gray-400 text-[10px] sm:text-sm mt-1">
+                Premium Dishes
+              </p>
+            </div>
+            <div
+              class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-2xl p-4 sm:p-6 text-center"
+              data-aos="zoom-in"
+              data-aos-delay="300"
+            >
+              <h3
+                class="text-[#D4AF37] text-2xl sm:text-4xl font-bold"
+                style="font-family: &quot;Cormorant Garamond&quot;, serif"
+              >
+                3
+              </h3>
+              <p class="text-gray-400 text-[10px] sm:text-sm mt-1">Cuisines</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ MENU ══ -->
+    <section
+      id="menu"
+      class="py-20 sm:py-28 px-4 sm:px-6 bg-[#080808] relative overflow-hidden"
+    >
+      <div
+        class="absolute inset-0 pointer-events-none"
+        style="
+          background: radial-gradient(
+            circle at 50% 0%,
+            rgba(212, 175, 55, 0.06) 0%,
+            transparent 60%
+          );
+        "
+      ></div>
+      <div class="text-center mb-14 sm:mb-20 relative z-10">
+        <p
+          class="text-[#D4AF37] uppercase tracking-[5px] mb-3 text-xs sm:text-sm"
+          data-aos="fade-up"
+        >
+          Signature Menu
+        </p>
+        <h2
+          class="text-4xl sm:text-5xl lg:text-6xl font-bold"
+          data-aos="fade-up"
+          data-aos-delay="100"
+          style="font-family: &quot;Cormorant Garamond&quot;, serif"
+        >
+          Our Popular Dishes
+        </h2>
+        <div class="flex items-center justify-center gap-3 mt-5">
+          <div class="h-px bg-[#D4AF37]/50 w-12 sm:w-20"></div>
+          <span class="text-[#D4AF37] text-xl opacity-80">✦</span>
+          <div class="h-px bg-[#D4AF37]/50 w-12 sm:w-20"></div>
+        </div>
+      </div>
+      <div
+        class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7 relative z-10"
+      >
+        <!-- reusable card class inline -->
+        <div
+          class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-[28px] overflow-hidden"
+          data-aos="fade-up"
+        >
+          <div class="overflow-hidden h-52 sm:h-60 lg:h-64">
+            <img
+              src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=1974"
+              class="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+              alt="Butter Chicken"
+            />
+          </div>
+          <div class="p-5 sm:p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3
+                class="text-xl sm:text-2xl font-bold"
+                style="font-family: &quot;Cormorant Garamond&quot;, serif"
+              >
+                Butter Chicken
+              </h3>
+              <!-- <span
+                class="text-[#D4AF37] font-bold text-base sm:text-lg ml-2 flex-shrink-0"
+                >₹399</span
+              > -->
+            </div>
+            <span
+              class="inline-block text-[10px] tracking-widest uppercase text-black bg-[#D4AF37] px-3 py-0.5 rounded-full font-bold mb-3"
+              >North Indian</span
+            >
+            <p class="text-gray-400 leading-7 text-xs sm:text-sm">
+              Rich creamy curry blended with royal spices and tender tandoori
+              chicken pieces.
+            </p>
+          </div>
+        </div>
+        <div
+          class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-[28px] overflow-hidden"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
+          <div class="overflow-hidden h-52 sm:h-60 lg:h-64">
+            <img
+              src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=1974"
+              class="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+              alt="Royal Biryani"
+            />
+          </div>
+          <div class="p-5 sm:p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3
+                class="text-xl sm:text-2xl font-bold"
+                style="font-family: &quot;Cormorant Garamond&quot;, serif"
+              >
+                Royal Biryani
+              </h3>
+              <!-- <span
+                class="text-[#D4AF37] font-bold text-base sm:text-lg ml-2 flex-shrink-0"
+                >₹449</span
+              > -->
+            </div>
+            <span
+              class="inline-block text-[10px] tracking-widest uppercase text-black bg-[#D4AF37] px-3 py-0.5 rounded-full font-bold mb-3"
+              >Mughlai</span
+            >
+            <p class="text-gray-400 leading-7 text-xs sm:text-sm">
+              Slow-cooked dum biryani layered with fragrant basmati rice and
+              choice cuts of meat.
+            </p>
+          </div>
+        </div>
+        <div
+          class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-[28px] overflow-hidden"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
+          <div class="overflow-hidden h-52 sm:h-60 lg:h-64">
+            <img
+              src="https://images.unsplash.com/photo-1563245372-f21724e3856d?q=80&w=1974"
+              class="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+              alt="Chinese Specials"
+            />
+          </div>
+          <div class="p-5 sm:p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3
+                class="text-xl sm:text-2xl font-bold"
+                style="font-family: &quot;Cormorant Garamond&quot;, serif"
+              >
+                Chinese Specials
+              </h3>
+              <!-- <span
+                class="text-[#D4AF37] font-bold text-base sm:text-lg ml-2 flex-shrink-0"
+                >₹349</span
+              > -->
+            </div>
+            <span
+              class="inline-block text-[10px] tracking-widest uppercase text-black bg-[#D4AF37] px-3 py-0.5 rounded-full font-bold mb-3"
+              >Chinese</span
+            >
+            <p class="text-gray-400 leading-7 text-xs sm:text-sm">
+              Wok-tossed noodles, manchurian, and stir-fry delicacies bursting
+              with bold Indo-Chinese flavors.
+            </p>
+          </div>
+        </div>
+        <div
+          class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-[28px] overflow-hidden"
+          data-aos="fade-up"
+          data-aos-delay="300"
+        >
+          <div class="overflow-hidden h-52 sm:h-60 lg:h-64">
+            <img
+              src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1974"
+              class="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+              alt="Mughlai Special"
+            />
+          </div>
+          <div class="p-5 sm:p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3
+                class="text-xl sm:text-2xl font-bold"
+                style="font-family: &quot;Cormorant Garamond&quot;, serif"
+              >
+                Mughlai Special
+              </h3>
+              <!-- <span
+                class="text-[#D4AF37] font-bold text-base sm:text-lg ml-2 flex-shrink-0"
+                >₹699</span
+              > -->
+            </div>
+            <span
+              class="inline-block text-[10px] tracking-widest uppercase text-black bg-[#D4AF37] px-3 py-0.5 rounded-full font-bold mb-3"
+              >Mughlai</span
+            >
+            <p class="text-gray-400 leading-7 text-xs sm:text-sm">
+              Traditional Mughlai flavors with aromatic slow-cooked preparations
+              and luxurious presentation.
+            </p>
+          </div>
+        </div>
+        <div
+          class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-[28px] overflow-hidden"
+          data-aos="fade-up"
+          data-aos-delay="400"
+        >
+          <div class="overflow-hidden h-52 sm:h-60 lg:h-64">
+            <img
+              src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?q=80&w=1974"
+              class="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+              alt="Tandoori Platter"
+            />
+          </div>
+          <div class="p-5 sm:p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3
+                class="text-xl sm:text-2xl font-bold"
+                style="font-family: &quot;Cormorant Garamond&quot;, serif"
+              >
+                Tandoori Platter
+              </h3>
+              <!-- <span
+                class="text-[#D4AF37] font-bold text-base sm:text-lg ml-2 flex-shrink-0"
+                >₹549</span
+              > -->
+            </div>
+            <span
+              class="inline-block text-[10px] tracking-widest uppercase text-black bg-[#D4AF37] px-3 py-0.5 rounded-full font-bold mb-3"
+              >Grills</span
+            >
+            <p class="text-gray-400 leading-7 text-xs sm:text-sm">
+              Smoky clay-oven grills — tikkas, seekh kebabs &amp; more — perfect
+              to share.
+            </p>
+          </div>
+        </div>
+        <div
+          class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-[28px] overflow-hidden"
+          data-aos="fade-up"
+          data-aos-delay="500"
+        >
+          <div class="overflow-hidden h-52 sm:h-60 lg:h-64">
+            <img
+              src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1974"
+              class="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+              alt="Signature Cocktails"
+            />
+          </div>
+          <div class="p-5 sm:p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3
+                class="text-xl sm:text-2xl font-bold"
+                style="font-family: &quot;Cormorant Garamond&quot;, serif"
+              >
+                Signature Cocktails
+              </h3>
+              <!-- <span
+                class="text-[#D4AF37] font-bold text-base sm:text-lg ml-2 flex-shrink-0"
+                >₹499</span
+              > -->
+            </div>
+            <span
+              class="inline-block text-[10px] tracking-widest uppercase text-black bg-[#D4AF37] px-3 py-0.5 rounded-full font-bold mb-3"
+              >Bar</span
+            >
+            <p class="text-gray-400 leading-7 text-xs sm:text-sm">
+              Premium handcrafted cocktails with quality spirits and unique
+              flavor combinations.
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- <p
+        class="text-center text-gray-500 text-xs sm:text-sm mt-10 relative z-10"
+        data-aos="fade-up"
+      >
+        Price for two: approx. ₹1,100 &nbsp;|&nbsp; Inclusive of taxes
+      </p> -->
+    </section>
+
+    <!-- ══ SERVICES ══ -->
+    <section
+      id="services"
+      class="py-20 sm:py-28 px-4 sm:px-6 bg-[#050505] relative overflow-hidden"
+    >
+      <div
+        class="absolute top-0 right-0 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-3xl pointer-events-none"
+      ></div>
+      <div class="text-center mb-14 sm:mb-20">
+        <p
+          class="text-[#D4AF37] uppercase tracking-[5px] mb-3 text-xs sm:text-sm"
+          data-aos="fade-up"
+        >
+          Our Services
+        </p>
+        <h2
+          class="text-4xl sm:text-5xl lg:text-6xl font-bold"
+          data-aos="fade-up"
+          data-aos-delay="100"
+          style="font-family: &quot;Cormorant Garamond&quot;, serif"
+        >
+          What We Offer
+        </h2>
+        <div class="flex items-center justify-center gap-3 mt-5">
+          <div class="h-px bg-[#D4AF37]/50 w-12 sm:w-20"></div>
+          <span class="text-[#D4AF37] text-xl opacity-80">✦</span>
+          <div class="h-px bg-[#D4AF37]/50 w-12 sm:w-20"></div>
+        </div>
+      </div>
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+      >
+        <div
+          class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-2xl sm:rounded-3xl p-5 sm:p-8 text-center"
+          data-aos="flip-left"
+        >
+          <div class="text-4xl sm:text-5xl mb-4">🍽️</div>
+          <h3
+            class="text-lg sm:text-2xl font-bold mb-2"
+            style="font-family: &quot;Cormorant Garamond&quot;, serif"
+          >
+            Fine Dining
+          </h3>
+          <p class="text-gray-400 leading-7 text-xs sm:text-sm">
+            Elegant dining with premium ambience and impeccable service.
+          </p>
+        </div>
+        <div
+          class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-2xl sm:rounded-3xl p-5 sm:p-8 text-center"
+          data-aos="flip-left"
+          data-aos-delay="100"
+        >
+          <div class="text-4xl sm:text-5xl mb-4">🍸</div>
+          <h3
+            class="text-lg sm:text-2xl font-bold mb-2"
+            style="font-family: &quot;Cormorant Garamond&quot;, serif"
+          >
+            Premium Bar
+          </h3>
+          <p class="text-gray-400 leading-7 text-xs sm:text-sm">
+            Refreshing drinks and expertly handcrafted cocktails.
+          </p>
+        </div>
+        <div
+          class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-2xl sm:rounded-3xl p-5 sm:p-8 text-center"
+          data-aos="flip-left"
+          data-aos-delay="200"
+        >
+          <div class="text-4xl sm:text-5xl mb-4">🎉</div>
+          <h3
+            class="text-lg sm:text-2xl font-bold mb-2"
+            style="font-family: &quot;Cormorant Garamond&quot;, serif"
+          >
+            Party Events
+          </h3>
+          <p class="text-gray-400 leading-7 text-xs sm:text-sm">
+            Perfect venue for celebrations, birthdays &amp; corporate events.
+          </p>
+        </div>
+        <div
+          class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-2xl sm:rounded-3xl p-5 sm:p-8 text-center"
+          data-aos="flip-left"
+          data-aos-delay="300"
+        >
+          <div class="text-4xl sm:text-5xl mb-4">👨‍👩‍👧</div>
+          <h3
+            class="text-lg sm:text-2xl font-bold mb-2"
+            style="font-family: &quot;Cormorant Garamond&quot;, serif"
+          >
+            Family Dining
+          </h3>
+          <p class="text-gray-400 leading-7 text-xs sm:text-sm">
+            Warm, welcoming atmosphere perfect for family gatherings.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ HOURS & LOCATION ══ -->
+    <section id="hours" class="py-20 sm:py-28 px-4 sm:px-6 bg-[#080808]">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12 sm:mb-16">
+          <p
+            class="text-[#D4AF37] uppercase tracking-[5px] mb-3 text-xs sm:text-sm"
+            data-aos="fade-up"
+          >
+            Visit Us
+          </p>
+          <h2
+            class="text-4xl sm:text-5xl font-bold"
+            data-aos="fade-up"
+            data-aos-delay="100"
+            style="font-family: &quot;Cormorant Garamond&quot;, serif"
+          >
+            Opening Hours
+          </h2>
+          <div class="flex items-center justify-center gap-3 mt-5">
+            <div class="h-px bg-[#D4AF37]/50 w-12 sm:w-20"></div>
+            <span class="text-[#D4AF37] text-xl opacity-80">✦</span>
+            <div class="h-px bg-[#D4AF37]/50 w-12 sm:w-20"></div>
+          </div>
+        </div>
+        <div
+          class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 rounded-[36px] sm:rounded-[44px] p-6 sm:p-10 lg:p-14"
+          data-aos="fade-up"
+          data-aos-delay="150"
+        >
+          <div class="grid sm:grid-cols-2 gap-8 sm:gap-12">
+            <div>
+              <h3
+                class="text-[#D4AF37] text-xl sm:text-2xl font-bold mb-6"
+                style="font-family: &quot;Cormorant Garamond&quot;, serif"
+              >
+                Weekly Schedule
+              </h3>
+              <div class="space-y-0">
+                <div class="flex justify-between items-center py-3.5 border-b border-[#D4AF37]/10">
+                  <div class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF37] flex-shrink-0"></span>
+                    <span class="text-gray-400 text-sm">Monday – Sunday</span>
+                  </div>
+                  <span class="font-semibold text-white text-sm">10 AM – 11 PM</span>
+                </div>
+              </div>
+              <div class="mt-6 p-4 rounded-2xl border border-[#D4AF37]/20 bg-[#D4AF37]/5">
+                <p class="text-[#D4AF37] text-xs font-semibold uppercase tracking-[3px] mb-1">Kitchen Hours</p>
+                <p class="text-gray-300 text-sm">Lunch: 10 AM – 4 PM &nbsp;·&nbsp; Dinner: 7 PM – 11 PM</p>
+              </div>
+              <div class="mt-4 p-4 rounded-2xl border border-[#D4AF37]/20 bg-[#D4AF37]/5">
+                <p class="text-[#D4AF37] text-xs font-semibold uppercase tracking-[3px] mb-1">Bar Hours</p>
+                <p class="text-gray-300 text-sm">Open all days &nbsp;·&nbsp; 10 AM – 11 PM</p>
+              </div>
+            </div>
+            <div>
+              <h3
+                class="text-[#D4AF37] text-xl sm:text-2xl font-bold mb-6"
+                style="font-family: &quot;Cormorant Garamond&quot;, serif"
+              >
+                Contact &amp; Location
+              </h3>
+              <div class="space-y-4 text-sm sm:text-base">
+                <div class="flex items-start gap-3">
+                  <span class="text-[#D4AF37] text-lg mt-0.5 flex-shrink-0"
+                    >📍</span
+                  >
+                  <div>
+                    <p class="font-medium">Address</p>
+                    <p class="text-gray-400 text-sm">
+                      SG Barve Marg, Kurla West,<br />Mumbai – 400 070<br /><span
+                        class="text-xs"
+                        >(Opp. Municipality L Ward, Near Kurla Station)</span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-[#D4AF37] text-lg mt-0.5 flex-shrink-0"
+                    >📞</span
+                  >
+                  <div>
+                    <p class="font-medium">Phone</p>
+                    <a
+                      href="tel:+919870104772"
+                      class="text-gray-400 hover:text-[#D4AF37] transition text-sm"
+                      >+91 98701 04772</a
+                    >
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-[#D4AF37] text-lg mt-0.5 flex-shrink-0"
+                    >✉️</span
+                  >
+                  <div>
+                    <p class="font-medium">Email</p>
+                    <a
+                      href="mailto:vijayshetty4814@gmail.com"
+                      class="text-gray-400 hover:text-[#D4AF37] transition break-all text-sm"
+                      >vijayshetty4814@gmail.com</a
+                    >
+                  </div>
+                </div>
+                <!-- <div class="flex items-start gap-3">
+                  <span class="text-[#D4AF37] text-lg mt-0.5 flex-shrink-0"
+                    >💰</span
+                  >
+                  <div>
+                    <p class="font-medium">Price for Two</p>
+                    <p class="text-gray-400 text-sm">Approx. ₹1,100</p>
+                  </div>
+                </div> -->
+              </div>
+            </div>
+          </div>
+          <div
+            class="mt-8 rounded-2xl overflow-hidden border border-[#D4AF37]/15"
+          >
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.4!2d72.8848!3d19.0726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c893bc5c546b%3A0x279242f789e69e5d!2sRaj%20Kamal%20Bar%20And%20Restaurant!5e0!3m2!1sen!2sin!4v1700000000000"
+              width="100%"
+              height="260"
+              style="border: 0; filter: invert(90%) hue-rotate(180deg)"
+              allowfullscreen
+              loading="lazy"
+              title="Rajkamal Location"
+            ></iframe>
+          </div>
+          <div class="mt-5 text-center">
+            <a
+              href="https://maps.app.goo.gl/oQ38SGx3w2NGhUif9"
+              target="_blank"
+              class="inline-flex items-center gap-2 border border-[#D4AF37] text-[#D4AF37] px-6 py-2.5 rounded-full text-sm font-medium hover:bg-[#D4AF37] hover:text-black transition-all duration-300"
+              >📍 Get Directions on Google Maps</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ══ TESTIMONIALS ══ -->
+    <section class="py-20 sm:py-28 px-4 sm:px-6 bg-[#080808]">
+      <div class="text-center mb-14 sm:mb-20">
+        <p
+          class="text-[#D4AF37] uppercase tracking-[5px] mb-3 text-xs sm:text-sm"
+          data-aos="fade-up"
+        >
+          Reviews
+        </p>
+        <h2
+          class="text-4xl sm:text-5xl font-bold"
+          data-aos="fade-up"
+          data-aos-delay="100"
+          style="font-family: &quot;Cormorant Garamond&quot;, serif"
+        >
+          What Our Guests Say
+        </h2>
+        <div class="flex items-center justify-center gap-3 mt-5">
+          <div class="h-px bg-[#D4AF37]/50 w-12 sm:w-20"></div>
+          <span class="text-[#D4AF37] text-xl opacity-80">✦</span>
+          <div class="h-px bg-[#D4AF37]/50 w-12 sm:w-20"></div>
+        </div>
+      </div>
+      <div
+        class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7"
+      >
+        <div
+          class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-3xl p-6 sm:p-8"
+          data-aos="fade-up"
+        >
+          <div class="text-[#D4AF37] tracking-[3px] text-sm mb-4">★★★★★</div>
+          <p class="text-gray-300 leading-8 mb-6 text-sm sm:text-base italic">
+            "Amazing ambience, delicious food and top-class service. One of the
+            best restaurants in Kurla. The Mughlai platter was absolutely
+            divine."
+          </p>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-full bg-[#D4AF37]/20 flex items-center justify-center text-[#D4AF37] font-bold text-sm flex-shrink-0"
+            >
+              RS
+            </div>
+            <div>
+              <h4 class="text-[#D4AF37] font-semibold text-sm">Rahul Sharma</h4>
+              
+            </div>
+          </div>
+        </div>
+        <div
+          class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-3xl p-6 sm:p-8"
+          data-aos="fade-up"
+          data-aos-delay="150"
+        >
+          <div class="text-[#D4AF37] tracking-[3px] text-sm mb-4">★★★★★</div>
+          <p class="text-gray-300 leading-8 mb-6 text-sm sm:text-base italic">
+            "The cocktails and Mughlai dishes were absolutely fantastic. We
+            celebrated our anniversary here and the staff made it truly
+            special."
+          </p>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-full bg-[#D4AF37]/20 flex items-center justify-center text-[#D4AF37] font-bold text-sm flex-shrink-0"
+            >
+              PM
+            </div>
+            <div>
+              <h4 class="text-[#D4AF37] font-semibold text-sm">Priya Mehta</h4>
+              
+            </div>
+          </div>
+        </div>
+        <div
+          class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-3xl p-6 sm:p-8 sm:col-span-2 lg:col-span-1"
+          data-aos="fade-up"
+          data-aos-delay="300"
+        >
+          <div class="text-[#D4AF37] tracking-[3px] text-sm mb-4">★★★★☆</div>
+          <p class="text-gray-300 leading-8 mb-6 text-sm sm:text-base italic">
+            "Luxury vibes with a family-friendly atmosphere. Perfect place for
+            celebrations. The butter chicken and biryani are must-tries!"
+          </p>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-full bg-[#D4AF37]/20 flex items-center justify-center text-[#D4AF37] font-bold text-sm flex-shrink-0"
+            >
+              AV
+            </div>
+            <div>
+              <h4 class="text-[#D4AF37] font-semibold text-sm">Arjun Verma</h4>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ RESERVATION ══ -->
+    <section
+      id="reservation"
+      class="py-20 sm:py-28 px-4 sm:px-6 bg-[#050505] relative overflow-hidden"
+    >
+      <div
+        class="absolute inset-0 pointer-events-none"
+        style="
+          background: radial-gradient(
+            circle at 50% 0%,
+            rgba(212, 175, 55, 0.07) 0%,
+            transparent 60%
+          );
+        "
+      ></div>
+      <div class="max-w-4xl mx-auto">
+        <div
+          class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 rounded-[36px] sm:rounded-[44px] p-6 sm:p-10 lg:p-16"
+          data-aos="fade-up"
+        >
+          <div class="text-center mb-10 sm:mb-14">
+            <p
+              class="text-[#D4AF37] uppercase tracking-[5px] mb-3 text-xs sm:text-sm"
+            >
+              Reservation
+            </p>
+            <h2
+              class="text-4xl sm:text-5xl font-bold"
+              style="font-family: &quot;Cormorant Garamond&quot;, serif"
+            >
+              Book Your Table
+            </h2>
+            <div class="flex items-center justify-center gap-3 mt-4 mb-4">
+              <div class="h-px bg-[#D4AF37]/50 w-12 sm:w-20"></div>
+              <span class="text-[#D4AF37] text-xl opacity-80">✦</span>
+              <div class="h-px bg-[#D4AF37]/50 w-12 sm:w-20"></div>
+            </div>
+            <p class="text-gray-400 text-sm sm:text-base">
+              Call us at
+              <a
+                href="tel:+919870104772"
+                class="text-[#D4AF37] hover:underline font-medium"
+                >+91 98701 04772</a
+              >
+              or fill the form below
+            </p>
+          </div>
+          <form id="reservationForm" onsubmit="handleReservation(event)" novalidate class="grid sm:grid-cols-2 gap-4 sm:gap-5">
+            <input
+              type="text"
+              id="res-name"
+              placeholder="Full Name"
+              required
+              class="border border-white/10 rounded-xl p-3.5 w-full text-sm bg-black/50 text-white placeholder-gray-500 transition-colors duration-300"
+            />
+            <input
+              type="tel"
+              id="res-phone"
+              placeholder="Phone Number"
+              required
+              class="border border-white/10 rounded-xl p-3.5 w-full text-sm bg-black/50 text-white placeholder-gray-500 transition-colors duration-300"
+            />
+            <select
+              id="res-date"
+              required
+              class="border border-white/10 rounded-xl p-3.5 w-full text-sm bg-black/50 text-gray-300 transition-colors duration-300"
+            >
+              <option value="" disabled selected>Preferred Day</option>
+              <option>Monday</option>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+            </select>
+            <select
+              id="res-time"
+              required
+              class="border border-white/10 rounded-xl p-3.5 w-full text-sm bg-black/50 text-gray-300 transition-colors duration-300"
+            >
+              <option value="" disabled selected>Preferred Time</option>
+              <option>10:00 AM – 12:00 PM</option>
+              <option>12:00 PM – 2:00 PM</option>
+              <option>2:00 PM – 4:00 PM</option>
+              <option>4:00 PM – 6:00 PM</option>
+              <option>6:00 PM – 8:00 PM</option>
+              <option>8:00 PM – 10:00 PM</option>
+              <option>10:00 PM – 11:00 PM</option>
+            </select>
+            <select
+              id="res-guests"
+              required
+              class="border border-white/10 rounded-xl p-3.5 w-full text-sm bg-black/50 text-gray-300 transition-colors duration-300"
+            >
+              <option value="" disabled selected>Number of Guests</option>
+              <option>1 – 2 Guests</option>
+              <option>3 – 4 Guests</option>
+              <option>5 – 6 Guests</option>
+              <option>7 – 10 Guests</option>
+              <option>10+ Guests (Party / Event)</option>
+            </select>
+            <select
+              id="res-occasion"
+              required
+              class="border border-white/10 rounded-xl p-3.5 w-full text-sm bg-black/50 text-gray-300 transition-colors duration-300"
+            >
+              <option value="" disabled selected>Occasion</option>
+              <option>Casual Dining</option>
+              <option>Family Gathering</option>
+              <option>Birthday / Anniversary</option>
+              <option>Corporate Event</option>
+              <option>Party / Nightout</option>
+            </select>
+            <textarea
+              id="res-notes"
+              rows="4"
+              placeholder="Special Requests or Notes (optional)"
+              class="sm:col-span-2 border border-white/10 rounded-xl p-3.5 w-full text-sm bg-black/50 text-white placeholder-gray-500 resize-none transition-colors duration-300"
+            ></textarea>
+            <button
+              type="submit"
+              class="sm:col-span-2 bg-[#D4AF37] text-black font-bold py-4 rounded-xl transition-all duration-300 hover:bg-[#f0cc55] hover:shadow-[0_0_40px_rgba(212,175,55,0.5)] hover:scale-[1.02] text-sm tracking-widest uppercase"
+            >
+              ✦ Reserve My Table
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CONTACT ══ -->
+    <section id="contact" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#080808]">
+      <div class="max-w-5xl mx-auto text-center" data-aos="fade-up">
+        <p class="text-[#D4AF37] uppercase tracking-[5px] mb-3 text-xs">
+          Get In Touch
+        </p>
+        <h2
+          class="text-3xl sm:text-4xl font-bold mb-3"
+          style="font-family: &quot;Cormorant Garamond&quot;, serif"
+        >
+          We'd Love to Hear From You
+        </h2>
+        <div class="flex items-center justify-center gap-3 mt-4 mb-10">
+          <div class="h-px bg-[#D4AF37]/50 w-12 sm:w-20"></div>
+          <span class="text-[#D4AF37] text-xl opacity-80">✦</span>
+          <div class="h-px bg-[#D4AF37]/50 w-12 sm:w-20"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          <a
+            href="tel:+919870104772"
+            class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-2xl p-6 sm:p-8 flex flex-col items-center gap-3"
+          >
+            <span class="text-3xl sm:text-4xl">📞</span>
+            <p class="text-[#D4AF37] font-semibold text-sm">Call Us</p>
+            <p class="text-gray-400 text-xs sm:text-sm">+91 98701 04772</p>
+          </a>
+          <a
+            href="mailto:vijayshetty4814@gmail.com"
+            class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-2xl p-6 sm:p-8 flex flex-col items-center gap-3"
+          >
+            <span class="text-3xl sm:text-4xl">✉️</span>
+            <p class="text-[#D4AF37] font-semibold text-sm">Email Us</p>
+            <p class="text-gray-400 text-xs sm:text-sm break-all">
+              vijayshetty4814@gmail.com
+            </p>
+          </a>
+          <a
+            href="https://maps.app.goo.gl/oQ38SGx3w2NGhUif9"
+            target="_blank"
+            class="bg-white/[0.03] backdrop-blur-xl border border-[#D4AF37]/20 hover:border-[#D4AF37]/45 hover:shadow-[0_24px_60px_rgba(212,175,55,0.12)] hover:-translate-y-1.5 transition-all duration-400 rounded-2xl p-6 sm:p-8 flex flex-col items-center gap-3"
+          >
+            <span class="text-3xl sm:text-4xl">📍</span>
+            <p class="text-[#D4AF37] font-semibold text-sm">Find Us</p>
+            <p class="text-gray-400 text-xs sm:text-sm">
+              Kurla West, Mumbai<br />400 070
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FOOTER ══ -->
+    <footer class="border-t border-[#D4AF37]/10 bg-[#050505]">
+      <div class="py-12 sm:py-16 px-4 sm:px-6">
+        <div
+          class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-10 text-center sm:text-left"
+        >
+          <div>
+            <div
+              class="flex items-center gap-3 justify-center sm:justify-start mb-4"
+            >
+              <div
+                class="w-12 h-12 rounded-full overflow-hidden border-2 border-[#D4AF37]/50 flex-shrink-0"
+              >
+                <img
+                  src="images/restaurantlogo.jpeg"
+                  alt="Rajkamal Logo"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div>
+                <h3
+                  class="text-2xl sm:text-3xl font-bold text-[#D4AF37]"
+                  style="font-family: &quot;Cormorant Garamond&quot;, serif"
+                >
+                  Rajkamal
+                </h3>
+                <p class="text-[9px] tracking-[3px] text-gray-500 uppercase">
+                  Bar &amp; Restaurant
+                </p>
+              </div>
+            </div>
+            <p class="text-gray-300 text-sm leading-7">
+              A premium dining experience in the heart of Kurla West, Mumbai.
+              North Indian · Chinese · Mughlai.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-[#D4AF37] text-xs uppercase tracking-[4px] mb-5">
+              Quick Links
+            </h4>
+            <ul class="space-y-3 text-gray-400 text-sm">
+              <li>
+                <a href="#home" class="hover:text-[#D4AF37] transition">Home</a>
+              </li>
+              <li>
+                <a href="#about" class="hover:text-[#D4AF37] transition"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a href="#menu" class="hover:text-[#D4AF37] transition"
+                  >Our Menu</a
+                >
+              </li>
+               <li>
+                <a href="#services" class="hover:text-[#D4AF37] transition"
+                  >Services</a
+                >
+              </li>
+               <li>
+                <a href="#hours" class="hover:text-[#D4AF37] transition"
+                  >Hours</a
+                >
+              </li>
+              <!-- <li>
+                <a href="#gallery" class="hover:text-[#D4AF37] transition"
+                  >Gallery</a
+                >
+              </li> -->
+              <li>
+                <a href="#contact" class="hover:text-[#D4AF37] transition"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-[#D4AF37] text-xs uppercase tracking-[4px] mb-5">
+              Visit Us
+            </h4>
+            <div class="text-gray-300 text-sm space-y-2">
+              <p>SG Barve Marg, Kurla West</p>
+              <p>Mumbai – 400 070</p>
+              <p class="mt-3">
+                <a
+                  href="tel:+919870104772"
+                  class="hover:text-[#D4AF37] transition"
+                  >+91 98701 04772</a
+                >
+              </p>
+              <p>
+                <a
+                  href="mailto:vijayshetty4814@gmail.com"
+                  class="hover:text-[#D4AF37] transition break-all"
+                  >vijayshetty4814@gmail.com</a
+                >
+              </p>
+              <p class="mt-3 text-xs text-gray-300">Mon–Sun: 10 AM – 11 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="border-t border-[#D4AF37]/10 py-5 px-4 text-center text-gray-400 text-xs"
+      >
+        <p>
+          © 2026 Rajkamal Bar &amp; Restaurant, Kurla West, Mumbai. All Rights
+          Reserved.
+        </p>
+        <p class="mt-1 text-gray-400">
+          Crafted with ✦ for an exceptional dining experience
+        </p>
+      </div>
+    </footer>
+
+    <!-- ══ SUCCESS MODAL ══ -->
+<div id="successModal" class="fixed inset-0 z-[100] flex items-center justify-center px-4 hidden">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal()"></div>
+  <!-- Card -->
+  <div class="relative z-10 bg-[#0d0d0d] border border-[#D4AF37]/40 rounded-[32px] p-8 sm:p-12 max-w-md w-full text-center shadow-[0_0_80px_rgba(212,175,55,0.2)]">
+    <!-- Gold ring check icon -->
+    <div class="w-20 h-20 rounded-full border-2 border-[#D4AF37] flex items-center justify-center mx-auto mb-6 shadow-[0_0_30px_rgba(212,175,55,0.25)]">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <p class="text-[#D4AF37] uppercase tracking-[4px] text-xs font-semibold mb-2">Confirmed</p>
+    <h3 class="text-3xl sm:text-4xl font-bold mb-4" style="font-family:'Cormorant Garamond',serif;">Table Reserved!</h3>
+    <p class="text-gray-400 text-sm leading-7 mb-2">Thank you, <strong id="guestName" class="text-white"></strong>!</p>
+    <p class="text-gray-400 text-sm leading-7 mb-6">Your reservation request has been received. We will confirm your booking via call to <span class="text-[#D4AF37] font-medium">+91 98701 04772</span> shortly.</p>
+    <div class="h-px bg-[#D4AF37]/20 mb-6"></div>
+    <p class="text-gray-500 text-xs mb-6">Rajkamal Bar &amp; Restaurant · Kurla West, Mumbai</p>
+    <button onclick="closeModal()" class="bg-[#D4AF37] text-black font-bold px-8 py-3 rounded-full text-sm uppercase tracking-[2px] hover:bg-[#f0cc55] transition-all duration-300 hover:shadow-[0_0_30px_rgba(212,175,55,0.4)]">
+      Done
+    </button>
+  </div>
+</div>
+
+<!-- ══ FLOATING BUTTONS ══ -->
+    <a
+      href="https://wa.me/919870104772?text=Hi%2C%20I%20would%20like%20to%20book%20a%20table%20at%20Rajkamal%20Bar%20%26%20Restaurant"
+      target="_blank"
+      class="fixed bottom-20 sm:bottom-24 right-4 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 bg-[#25D366] rounded-full shadow-xl flex items-center justify-center text-white hover:scale-110 transition-transform duration-300 hover:shadow-[0_0_25px_rgba(37,211,102,0.5)]"
+      aria-label="WhatsApp"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        class="w-6 h-6 sm:w-7 sm:h-7"
+      >
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+        />
+      </svg>
+    </a>
+    <button
+      id="scrollTop"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-50 w-10 h-10 sm:w-12 sm:h-12 bg-[#D4AF37] text-black rounded-full shadow-xl font-bold flex items-center justify-center transition-all duration-300 hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] hover:scale-110 opacity-0 pointer-events-none"
+      aria-label="Scroll to top"
+    >
+      ↑
+    </button>
+
+    <script>
+      AOS.init({
+        duration: 800,
+        once: true,
+        easing: "ease-out-cubic",
+        offset: 60,
+      });
+
+      const navbar = document.getElementById("navbar");
+      const menuBtn =
+        document.getElementById("mobileMenu") &&
+        document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const scrollTop = document.getElementById("scrollTop");
+      const bar1 = document.getElementById("bar1");
+      const bar2 = document.getElementById("bar2");
+      const bar3 = document.getElementById("bar3");
+      let menuOpen = false;
+
+      document.getElementById("menuBtn").addEventListener("click", () => {
+        menuOpen = !menuOpen;
+        mobileMenu.classList.toggle("hidden", !menuOpen);
+        if (menuOpen) {
+          bar1.style.transform = "translateY(8px) rotate(45deg)";
+          bar2.style.opacity = "0";
+          bar3.style.transform = "translateY(-8px) rotate(-45deg)";
+          bar3.style.width = "24px";
+          bar3.style.marginLeft = "0";
+        } else {
+          bar1.style.transform = "";
+          bar2.style.opacity = "1";
+          bar3.style.transform = "";
+          bar3.style.width = "16px";
+          bar3.style.marginLeft = "auto";
+        }
+      });
+
+      document.querySelectorAll(".mobile-link").forEach((l) =>
+        l.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          menuOpen = false;
+          bar1.style.transform = "";
+          bar2.style.opacity = "1";
+          bar3.style.transform = "";
+          bar3.style.width = "16px";
+          bar3.style.marginLeft = "auto";
+        }),
+      );
+
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY;
+        if (y > 60)
+          navbar.classList.add(
+            "bg-black/95",
+            "backdrop-blur-xl",
+            "shadow-[0_2px_40px_rgba(0,0,0,0.5)]",
+          );
+        else
+          navbar.classList.remove(
+            "bg-black/95",
+            "backdrop-blur-xl",
+            "shadow-[0_2px_40px_rgba(0,0,0,0.5)]",
+          );
+        if (y > 80 && menuOpen) {
+          mobileMenu.classList.add("hidden");
+          menuOpen = false;
+          bar1.style.transform = "";
+          bar2.style.opacity = "1";
+          bar3.style.transform = "";
+          bar3.style.width = "16px";
+          bar3.style.marginLeft = "auto";
+        }
+        if (y > 400) {
+          scrollTop.classList.remove("opacity-0", "pointer-events-none");
+          scrollTop.classList.add("opacity-100", "pointer-events-auto");
+        } else {
+          scrollTop.classList.add("opacity-0", "pointer-events-none");
+          scrollTop.classList.remove("opacity-100", "pointer-events-auto");
+        }
+      });
+
+      // Hero slideshow
+      (function () {
+        var slides = document.querySelectorAll(".hero-slide");
+        var cur = 0;
+        if (slides.length < 2) return;
+        setInterval(function () {
+          slides[cur].classList.remove("active");
+          slides[cur].style.animation = "none";
+          cur = (cur + 1) % slides.length;
+          void slides[cur].offsetWidth;
+          slides[cur].style.animation = "";
+          slides[cur].classList.add("active");
+        }, 5500);
+      })();
+
+      function handleReservation(e) {
+        e.preventDefault();
+        var form   = document.getElementById('reservationForm');
+        var name   = document.getElementById('res-name');
+        var phone  = document.getElementById('res-phone');
+        var date   = document.getElementById('res-date');
+        var time   = document.getElementById('res-time');
+        var guests = document.getElementById('res-guests');
+        var occ    = document.getElementById('res-occasion');
+
+        // Remove previous error message
+        var oldErr = document.getElementById('form-error');
+        if (oldErr) oldErr.remove();
+
+        // Single check — if anything missing, show one message
+        var allFilled = name.value.trim() && phone.value.trim() && date.value && time.value && guests.value && occ.value;
+
+        if (!allFilled) {
+          var err = document.createElement('p');
+          err.id = 'form-error';
+          err.className = 'sm:col-span-2 text-center text-[#D4AF37]/80 text-sm py-2';
+          err.textContent = '⚠  Please fill in all required fields before submitting.';
+          form.prepend(err);
+          return;
+        }
+
+        // All good — show success modal
+        document.getElementById('guestName').textContent = name.value.trim();
+        document.getElementById('successModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        form.reset();
+      }
+
+      function closeModal() {
+        document.getElementById('successModal').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      // Close modal on Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeModal();
+      });
+    </script>
+  </body>
+</html>
